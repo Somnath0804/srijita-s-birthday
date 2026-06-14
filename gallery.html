@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Memories ❤️</title>
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    font-family:Arial,sans-serif;
+    padding:20px;
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+.secret-btn,
+.confetti-btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    margin:10px;
+}
+
+.secret-btn{
+    background:#ff4d6d;
+    color:white;
+}
+
+.confetti-btn{
+    background:#ffd166;
+}
+
+#overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.letter-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:600px;
+    text-align:center;
+}
+
+.letter-box h2{
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+.letter-box p{
+    line-height:1.7;
+}
+
+.letter-box button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📸 Beautiful Memories 📸</h1>
+
+<div class="gallery">
+    <img src="photo1.jpeg" alt="">
+    <img src="photo2.jpeg" alt="">
+    <img src="photo3.jpeg" alt="">
+    <img src="photo4.jpeg" alt="">
+</div>
+
+<button class="secret-btn" onclick="showLetter()">
+    💌 Open Secret Letter
+</button>
+
+<button class="confetti-btn" onclick="startConfetti()">
+    🎉 Celebrate
+</button>
+
+<div id="overlay">
+    <div class="letter-box">
+
+        <h2>For Srijita ❤️</h2>
+
+        <p>
+            Happy 18th Birthday! 🎂✨
+            <br><br>
+
+            Today is all about celebrating the wonderful person you are.
+            May your life be filled with happiness, success, laughter,
+            unforgettable memories and beautiful moments.
+
+            I know I'm just an online friend, but in terms of friendship, we crossed that line a long time ago.
+
+            I don't know how much longer life has in store for me, but you will always be one of the most memorable parts of my journey. No matter where life takes us, I hope you stay happy, safe, and strong.
+
+            Give Hamis to all your besties ..
+
+             I hope you have an amazing birthday and a fantastic year ahead. May all your dreams come true, and may you continue to shine brightly in everything you do.
+
+            Best of luck for your future. I don't know whether I'll still be a part of your life in the years ahead, but one thing I do know is that I'll always wish the best for you.
+
+            Keep smiling, keep shining, and never stop believing in yourself.
+
+            Happy Birthday! 🎂✨
+
+
+            Keep smiling, keep shining and never stop being amazing. 🌸💖
+
+            <br><br>
+
+            Wishing you a birthday as beautiful as your smile. ✨
+        </p>
+
+        <button onclick="closeLetter()">Close</button>
+
+    </div>
+</div>
+
+<script>
+
+function showLetter(){
+    document.getElementById("overlay").style.display="flex";
+    startConfetti();
+}
+
+function closeLetter(){
+    document.getElementById("overlay").style.display="none";
+}
+
+function startConfetti(){
+
+    for(let i=0;i<200;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.backgroundColor=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
